@@ -42,7 +42,7 @@ export function useBrowserStorageState<K extends keyof Store>(
           typeof value === 'function'
             ? (value as (prev: Store[K]) => Store[K])(prevState)
             : value;
-        setBrowserStorageValue(key, newValue);
+        void setBrowserStorageValue(key, newValue);
         return newValue;
       }),
     [key]

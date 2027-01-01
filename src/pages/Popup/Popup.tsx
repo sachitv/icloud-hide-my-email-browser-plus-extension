@@ -89,6 +89,26 @@ const createEditUpdater =
         : candidate
     );
 
+const runBulkAliasOperation = async (
+  ids: string[],
+  operation: (id: string) => Promise<void>,
+  failureVerb: string
+): Promise<string[]> => {
+  const results = await Promise.allSettled(ids.map((id) => operation(id)));
+  const succeededIds: string[] = [];
+  for (const [index, result] of results.entries()) {
+    const id = ids[index];
+    if (result.status === 'fulfilled') {
+      succeededIds.push(id);
+    } else {
+      console.warn(
+        `Failed to ${failureVerb} alias ${id}: ${formatError(result.reason)}`
+      );
+    }
+  }
+  return succeededIds;
+};
+
 const SignInInstructions = () => {
   const userguideUrl = browser.runtime.getURL('userguide.html');
 
@@ -420,7 +440,7 @@ const HmeGenerator = (props: {
       }
     };
 
-    fetchHmeList();
+    void fetchHmeList();
   }, [props.pms]);
 
   useEffect(() => {
@@ -436,7 +456,7 @@ const HmeGenerator = (props: {
       }
     };
 
-    fetchHmeEmail();
+    void fetchHmeEmail();
   }, [props.pms]);
 
   useEffect(() => {
@@ -694,6 +714,7 @@ const HmeDetails = (props: {
   const [isSavingEdit, setIsSavingEdit] = useState(false);
   const [editError, setEditError] = useState<string>();
   const [error, setError] = useState<string>();
+  const editLabelInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setError(undefined);
@@ -705,6 +726,12 @@ const HmeDetails = (props: {
     setEditNote(props.hme.note || '');
     setEditError(undefined);
   }, [props.hme]);
+
+  useEffect(() => {
+    if (isEditing) {
+      editLabelInputRef.current?.focus();
+    }
+  }, [isEditing]);
 
   const onActivationClick = async () => {
     setIsActivateSubmitting(true);
@@ -798,12 +825,11 @@ const HmeDetails = (props: {
           <p className={labelClassName}>Label</p>
           {isEditing ? (
             <input
+              ref={editLabelInputRef}
               value={editLabel}
               onChange={(e) => setEditLabel(e.target.value)}
               className={editInputClassName}
               required
-              // biome-ignore lint/a11y/noAutofocus: autofocus is intentional when entering edit mode
-              autoFocus
             />
           ) : (
             <p title={props.hme.label} className={valueClassName}>
@@ -1345,16 +1371,11 @@ const HmeListView = ({
 
   const handleBulkDeactivate = useCallback(async () => {
     setIsBulkProcessing(true);
-    const ids = [...checkedIds];
-    const deactivatedIds: string[] = [];
-    for (const id of ids) {
-      try {
-        await pms.deactivateHme(id);
-        deactivatedIds.push(id);
-      } catch (e) {
-        console.warn(`Failed to deactivate alias ${id}: ${formatError(e)}`);
-      }
-    }
+    const deactivatedIds = await runBulkAliasOperation(
+      [...checkedIds],
+      (id) => pms.deactivateHme(id),
+      'deactivate'
+    );
     onBulkDeactivate(deactivatedIds);
     clearBulkSelection();
     setIsBulkProcessing(false);
@@ -1362,16 +1383,11 @@ const HmeListView = ({
 
   const handleBulkDelete = useCallback(async () => {
     setIsBulkProcessing(true);
-    const ids = [...checkedIds];
-    const deletedIds: string[] = [];
-    for (const id of ids) {
-      try {
-        await pms.deleteHme(id);
-        deletedIds.push(id);
-      } catch (e) {
-        console.warn(`Failed to delete alias ${id}: ${formatError(e)}`);
-      }
-    }
+    const deletedIds = await runBulkAliasOperation(
+      [...checkedIds],
+      (id) => pms.deleteHme(id),
+      'delete'
+    );
     onBulkDelete(deletedIds);
     clearBulkSelection();
     setIsBulkProcessing(false);
@@ -1624,7 +1640,7 @@ const HmeManager = (props: {
       }
     };
 
-    fetchHmeList();
+    void fetchHmeList();
   }, [
     isCacheLoading,
     initialCacheLoaded,
@@ -1926,7 +1942,7 @@ const Popup = () => {
         setState,
         setClientState,
         setClientAuthStateSynced
-      );
+      ).catch(console.error);
     }
   }, [
     mockMode,

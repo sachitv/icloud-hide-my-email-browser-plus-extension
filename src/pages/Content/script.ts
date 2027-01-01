@@ -493,7 +493,7 @@ const handleActiveInputElementWriteMessage = (
   activeElement.dispatchEvent(new Event('input', { bubbles: true }));
   activeElement.dispatchEvent(new Event('change', { bubbles: true }));
   if (copyToClipboard) {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard.writeText(text).catch(console.error);
   }
 
   const found = context.autofillableInputElements.find((ael) =>
