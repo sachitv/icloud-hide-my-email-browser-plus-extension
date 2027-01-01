@@ -63,7 +63,7 @@ const SelectFwdToForm = ({ pms }: { pms: HmeService | null }) => {
       }
     };
 
-    fetchHmeList();
+    void fetchHmeList();
     return () => {
       cancelled = true;
     };
@@ -229,11 +229,14 @@ const Options = () => {
       clientState.setupUrl,
       clientState.webservices
     );
-    client.isAuthenticated().then((authenticated) => {
-      /* v8 ignore next */
-      if (cancelled) return;
-      setPms(authenticated ? new PremiumMailSettings(client) : null);
-    });
+    client
+      .isAuthenticated()
+      .then((authenticated) => {
+        /* v8 ignore next */
+        if (cancelled) return;
+        setPms(authenticated ? new PremiumMailSettings(client) : null);
+      })
+      .catch(console.error);
 
     return () => {
       cancelled = true;

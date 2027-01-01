@@ -1,3 +1,3 @@
 import script from './script';
 
-script();
+void script();

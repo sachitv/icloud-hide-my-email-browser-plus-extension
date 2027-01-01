@@ -25,7 +25,7 @@ export const setupLifecycle = () => {
 
   // Present the user with a getting-started guide.
   browser.runtime.onInstalled.addListener(
-    async (details: browser.Runtime.OnInstalledDetailsType) => {
+    (details: browser.Runtime.OnInstalledDetailsType) => {
       const userguideUrl = browser.runtime.getURL('userguide.html');
 
       if (details.reason === 'install') {
