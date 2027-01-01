@@ -45,10 +45,10 @@ jobs:
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -57,13 +57,13 @@ jobs:
       - name: Prettier formatting
         run: |
           npm run prettier:check || {
-            echo "::error::Prettier check failed. Please run `npm run prettier` locally.";
+            echo "::error::Prettier check failed. Please run 'npm run prettier' locally.";
             exit 1;
           }
       - name: Biome formatting
         run: |
           npm run biome:format:check || {
-            echo "::error::Biome check failed. Please run `npm run biome:format` locally.";
+            echo "::error::Biome check failed. Please run 'npm run biome:format' locally.";
             exit 1;
           }
 
@@ -74,10 +74,10 @@ jobs:
     needs: format
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -86,7 +86,7 @@ jobs:
       - name: Lint
         run: |
           npm run lint:check || {
-            echo "::error::Lint check failed. Please run `npm run lint` locally.";
+            echo "::error::Lint check failed. Please run 'npm run lint' locally.";
             exit 1;
           }
 
@@ -97,7 +97,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     steps:
       - name: semantic-pull-request
-        uses: amannn/action-semantic-pull-request@v6.1.1
+        uses: amannn/action-semantic-pull-request@v6.1.5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -111,10 +111,10 @@ jobs:
       - lint
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -151,10 +151,10 @@ jobs:
     needs: unit-tests
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -185,10 +185,10 @@ jobs:
     needs: unit-tests
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -219,10 +219,10 @@ jobs:
     needs: unit-tests
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -253,10 +253,10 @@ jobs:
     needs: unit-tests
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -289,10 +289,10 @@ jobs:
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -312,10 +312,10 @@ jobs:
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |

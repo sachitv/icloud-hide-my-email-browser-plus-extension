@@ -13,7 +13,10 @@
     "useEditorconfig": true,
     "includes": [
       "**",
-      "**/*.md",
+      "!**/*.md",
+      "!**/*.scss",
+      "!**/*.yaml",
+      "!**/*.yml",
       "!**/build",
       "!**/node_modules",
       "package-lock.json",
@@ -22,7 +25,8 @@
       "!**/.agents",
       "!**/.omo",
       "!**/.wxt",
-      "!**/coverage"
+      "!**/coverage",
+      "!**/storybook-static"
     ]
   },
   "linter": {
@@ -35,7 +39,8 @@
       "!.brave-debug-profile/**",
       "!.omo/**",
       "!.wxt/**",
-      "!coverage/**"
+      "!coverage/**",
+      "!storybook-static/**"
     ]
   },
   "javascript": {

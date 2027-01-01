@@ -9,9 +9,7 @@ export type AuthenticatedAction = 'MANAGE' | 'SIGN_OUT';
 export type AuthenticatedAndManagingAction = 'GENERATE' | 'SIGN_OUT';
 
 export type PopupAction =
-  | SignedOutAction
-  | AuthenticatedAction
-  | AuthenticatedAndManagingAction;
+  SignedOutAction | AuthenticatedAction | AuthenticatedAndManagingAction;
 
 type GenericTranstitions<Actions extends PopupAction> = {
   [key in Actions]: PopupState;
