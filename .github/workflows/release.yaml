@@ -178,6 +178,10 @@ jobs:
   publish:
     permissions:
       actions: read
+      # Allow checkout to read the repository using the job's GitHub token.
+      contents: read
+      # Allow the auth action to request a GitHub OIDC token for Google Cloud.
+      id-token: write
     runs-on: ubuntu-24.04-arm
     needs:
       - package-chrome
@@ -188,10 +192,8 @@ jobs:
     env:
       CHROME_ZIP: artifacts/icloud-hide-my-email-plus-browser-extension-${{ needs.version.outputs.extension_version }}-chrome.zip
       CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
-      CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
-      CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
-      CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
-      CHROME_PUBLISH_TARGET: default
+      CHROME_API_VERSION: v2
+      CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
       CHROME_SKIP_SUBMIT_REVIEW: 'false'
       FIREFOX_ZIP: artifacts/icloud-hide-my-email-plus-browser-extension-${{ needs.version.outputs.extension_version }}-firefox.zip
       FIREFOX_SOURCES_ZIP: artifacts/icloud-hide-my-email-plus-browser-extension-${{ needs.version.outputs.extension_version }}-sources.zip
@@ -235,14 +237,28 @@ jobs:
         with:
           name: sources-package
           path: artifacts
+      - name: Authenticate to Chrome Web Store
+        if: ${{ github.event.inputs.publish != 'skip' }}
+        id: chrome-auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          # The provider trusts workflow_dispatch runs of this workflow on main only.
+          workload_identity_provider: ${{ secrets.CHROME_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          create_credentials_file: false
+          export_environment_variables: false
       - name: Dry run publish browser extensions
         if: ${{ github.event.inputs.publish != 'skip' }}
         env:
+          CHROME_SERVICE_ACCOUNT_ACCESS_TOKEN: ${{ steps.chrome-auth.outputs.access_token }}
           DRY_RUN: 'true'
         run: npm run publish
       - name: Publish browser extensions
         if: ${{ github.event.inputs.publish == 'full' }}
         env:
+          CHROME_SERVICE_ACCOUNT_ACCESS_TOKEN: ${{ steps.chrome-auth.outputs.access_token }}
           DRY_RUN: 'false'
         run: npm run publish
 
