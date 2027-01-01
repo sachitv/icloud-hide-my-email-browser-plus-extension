@@ -57,13 +57,13 @@ jobs:
       - name: Prettier formatting
         run: |
           npm run prettier:check || {
-            echo "::error::Prettier check failed. Please run `npm run prettier` locally.";
+            echo "::error::Prettier check failed. Please run 'npm run prettier' locally.";
             exit 1;
           }
       - name: Biome formatting
         run: |
           npm run biome:format:check || {
-            echo "::error::Biome check failed. Please run `npm run biome:format` locally.";
+            echo "::error::Biome check failed. Please run 'npm run biome:format' locally.";
             exit 1;
           }
 
@@ -86,7 +86,7 @@ jobs:
       - name: Lint
         run: |
           npm run lint:check || {
-            echo "::error::Lint check failed. Please run `npm run lint` locally.";
+            echo "::error::Lint check failed. Please run 'npm run lint' locally.";
             exit 1;
           }
 
