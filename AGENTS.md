@@ -26,7 +26,7 @@
 
 ## Tooling & Environment
 
-- Target Node.js 22 LTS.
+- Target Node.js 24 LTS.
 - TypeScript compiler runs in strict mode with JSX transpiled through WXT's Vite pipeline (see `wxt.config.ts`).
 - Styling is authored with Tailwind CSS utilities; global CSS lives beside each page entry (`index.css`).
 - WXT manages build/dev workflows and runs `wxt prepare` on postinstall to wire up Manifest V3 artifacts.

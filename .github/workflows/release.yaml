@@ -43,10 +43,10 @@ jobs:
     needs: version
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -71,10 +71,10 @@ jobs:
     needs: version
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -99,10 +99,10 @@ jobs:
     needs: version
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -127,10 +127,10 @@ jobs:
     needs: version
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -157,10 +157,10 @@ jobs:
     needs: version
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |
@@ -206,10 +206,10 @@ jobs:
       EDGE_SKIP_SUBMIT_REVIEW: 'false'
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 22.x
+      - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
       - name: Install npm deps
         run: |

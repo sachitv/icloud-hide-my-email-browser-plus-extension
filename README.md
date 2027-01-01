@@ -66,7 +66,7 @@ This extension is entirely written in TypeScript. The UI pages of the extension 
 
 #### Prerequisites
 
-- Node.js 22 LTS.
+- Node.js 24 LTS.
 
 Once the prerequisites are installed, run `npm install` from the repository root to bootstrap the project.
 
