@@ -39,7 +39,7 @@ This extension is based on the [Hide My Email browser extension](https://github.
 | [@humanfs/types@0.15.0](https://github.com/humanwhocodes/humanfs)                                           | Apache-2.0                          |
 | [@humanwhocodes/module-importer@1.0.1](https://github.com/humanwhocodes/module-importer)                    | Apache-2.0                          |
 | [@humanwhocodes/retry@0.4.3](https://github.com/humanwhocodes/retry)                                        | Apache-2.0                          |
-| [@isaacs/fs-minipass@4.0.1](https://github.com/npm/fs-minipass)                                             | ISC                                 |
+| [@isaacs/nonrecursive-glob-match@1.1.15](https://github.com/isaacs/nonrecursive-glob-match)                 | BlueOak-1.0.0                       |
 | [@isaacs/string-locale-compare@1.1.0](https://github.com/isaacs/string-locale-compare)                      | ISC                                 |
 | [@jridgewell/gen-mapping@0.3.13](https://github.com/jridgewell/sourcemaps)                                  | MIT                                 |
 | [@jridgewell/remapping@2.3.5](https://github.com/jridgewell/sourcemaps)                                     | MIT                                 |
@@ -171,7 +171,6 @@ This extension is based on the [Hide My Email browser extension](https://github.
 | [cheerio-select@2.1.0](https://github.com/cheeriojs/cheerio-select)                                         | BSD-2-Clause                        |
 | [cheerio@1.2.0](https://github.com/cheeriojs/cheerio)                                                       | MIT                                 |
 | [chokidar@5.0.0](https://github.com/paulmillr/chokidar)                                                     | MIT                                 |
-| [chownr@3.0.0](https://github.com/isaacs/chownr)                                                            | BlueOak-1.0.0                       |
 | [chrome-launcher@1.2.3](https://github.com/GoogleChrome/chrome-launcher)                                    | Apache-2.0                          |
 | [citty@0.2.2](https://github.com/unjs/citty)                                                                | MIT                                 |
 | [cli-boxes@3.0.0](https://github.com/sindresorhus/cli-boxes)                                                | MIT                                 |
@@ -198,7 +197,6 @@ This extension is based on the [Hide My Email browser extension](https://github.
 | [css-select@5.2.2](https://github.com/fb55/css-select)                                                      | BSD-2-Clause                        |
 | [css-select@7.0.0](https://github.com/fb55/css-select)                                                      | BSD-2-Clause                        |
 | [css-tree@3.2.1](https://github.com/csstree/csstree)                                                        | MIT                                 |
-| [css-what@6.2.2](https://github.com/fb55/css-what)                                                          | BSD-2-Clause                        |
 | [css-what@8.1.0](https://github.com/fb55/css-what)                                                          | BSD-2-Clause                        |
 | [css.escape@1.5.1](https://github.com/mathiasbynens/CSS.escape)                                             | MIT                                 |
 | [cssomnom@0.1.13](https://github.com/GoogleChromeLabs/cssomnom)                                             | Apache-2.0                          |
@@ -238,8 +236,8 @@ This extension is based on the [Hide My Email browser extension](https://github.
 | [encoding-sniffer@0.2.1](https://github.com/fb55/encoding-sniffer)                                          | MIT                                 |
 | [enhanced-resolve@5.28.0](https://github.com/webpack/enhanced-resolve)                                      | MIT                                 |
 | [entities@4.5.0](https://github.com/fb55/entities)                                                          | BSD-2-Clause                        |
-| [entities@6.0.1](https://github.com/fb55/entities)                                                          | BSD-2-Clause                        |
 | [entities@7.0.1](https://github.com/fb55/entities)                                                          | BSD-2-Clause                        |
+| [entities@8.1.0](https://github.com/fb55/entities)                                                          | BSD-2-Clause                        |
 | [entities@9.0.1](https://github.com/fb55/entities)                                                          | BSD-2-Clause                        |
 | [env-paths@2.2.1](https://github.com/sindresorhus/env-paths)                                                | MIT                                 |
 | [es-module-lexer@2.3.2](https://github.com/guybedford/es-module-lexer)                                      | MIT                                 |
@@ -287,7 +285,7 @@ This extension is based on the [Hide My Email browser extension](https://github.
 | [get-east-asian-width@1.7.0](https://github.com/sindresorhus/get-east-asian-width)                          | MIT                                 |
 | [giget@3.3.2](https://github.com/unjs/giget)                                                                | MIT                                 |
 | [glob-parent@6.0.2](https://github.com/gulpjs/glob-parent)                                                  | ISC                                 |
-| [glob@13.0.7](https://github.com/isaacs/node-glob)                                                          | BlueOak-1.0.0                       |
+| [glob@15.0.21](https://github.com/isaacs/node-glob)                                                         | BlueOak-1.0.0                       |
 | [global-directory@4.0.1](https://github.com/sindresorhus/global-directory)                                  | MIT                                 |
 | [globals@14.0.0](https://github.com/sindresorhus/globals)                                                   | MIT                                 |
 | [graceful-fs@4.2.10](https://github.com/isaacs/node-graceful-fs)                                            | ISC                                 |
@@ -300,6 +298,7 @@ This extension is based on the [Hide My Email browser extension](https://github.
 | [html-encoding-sniffer@7.0.0](https://github.com/jsdom/html-encoding-sniffer)                               | MIT                                 |
 | [html-escaper@3.0.3](https://github.com/WebReflection/html-escaper)                                         | MIT                                 |
 | [htmlparser2@10.1.0](https://github.com/fb55/htmlparser2)                                                   | MIT                                 |
+| [htmlparser2@12.0.0](https://github.com/fb55/htmlparser2)                                                   | MIT                                 |
 | [http-cache-semantics@4.3.0](https://github.com/kornelski/http-cache-semantics)                             | BSD-2-Clause                        |
 | [http-proxy-agent@7.0.2](https://github.com/TooTallNate/proxy-agents)                                       | MIT                                 |
 | [https-proxy-agent@7.0.7](https://github.com/TooTallNate/proxy-agents)                                      | MIT                                 |
@@ -394,7 +393,7 @@ This extension is based on the [Hide My Email browser extension](https://github.
 | [marky@1.3.0](https://github.com/nolanlawson/marky)                                                         | Apache-2.0                          |
 | [mdn-data@2.27.1](https://github.com/mdn/data)                                                              | CC0-1.0                             |
 | [min-indent@1.0.1](https://github.com/thejameskyle/min-indent)                                              | MIT                                 |
-| [minimatch@10.2.6](https://github.com/isaacs/minimatch)                                                     | BlueOak-1.0.0                       |
+| [minimatch@11.0.33](https://github.com/isaacs/minimatch)                                                    | BlueOak-1.0.0                       |
 | [minimatch@3.1.5](https://github.com/isaacs/minimatch)                                                      | ISC                                 |
 | [minimist@1.2.8](https://github.com/minimistjs/minimist)                                                    | MIT                                 |
 | [minipass-collect@2.0.1](https://github.com/isaacs/minipass-collect)                                        | ISC                                 |
@@ -446,14 +445,12 @@ This extension is based on the [Hide My Email browser extension](https://github.
 | [parent-module@1.0.1](https://github.com/sindresorhus/parent-module)                                        | MIT                                 |
 | [parse-conflict-json@5.0.1](https://github.com/npm/parse-conflict-json)                                     | ISC                                 |
 | [parse-json@8.3.0](https://github.com/sindresorhus/parse-json)                                              | MIT                                 |
-| [parse5-htmlparser2-tree-adapter@7.1.0](https://github.com/inikulin/parse5)                                 | MIT                                 |
-| [parse5-parser-stream@7.1.2](https://github.com/inikulin/parse5)                                            | MIT                                 |
+| [parse5-htmlparser2-tree-adapter@8.0.2](https://github.com/inikulin/parse5)                                 | MIT                                 |
 | [parse5-parser-stream@8.1.1](https://github.com/inikulin/parse5)                                            | MIT                                 |
-| [parse5@7.3.0](https://github.com/inikulin/parse5)                                                          | MIT                                 |
 | [parse5@8.1.1](https://github.com/inikulin/parse5)                                                          | MIT                                 |
 | [path-exists@4.0.0](https://github.com/sindresorhus/path-exists)                                            | MIT                                 |
 | [path-key@3.1.1](https://github.com/sindresorhus/path-key)                                                  | MIT                                 |
-| [path-scurry@2.0.2](https://github.com/isaacs/path-scurry)                                                  | BlueOak-1.0.0                       |
+| [path-scurry@4.1.8](https://github.com/isaacs/path-scurry)                                                  | BlueOak-1.0.0                       |
 | [pathe@2.0.3](https://github.com/unjs/pathe)                                                                | MIT                                 |
 | [pend@1.2.0](https://github.com/andrewrk/node-pend)                                                         | MIT                                 |
 | [perfect-debounce@2.1.0](https://github.com/unjs/perfect-debounce)                                          | MIT                                 |
@@ -561,7 +558,7 @@ This extension is based on the [Hide My Email browser extension](https://github.
 | [supports-color@7.2.0](https://github.com/chalk/supports-color)                                             | MIT                                 |
 | [tailwindcss@4.3.5](https://github.com/tailwindlabs/tailwindcss)                                            | MIT                                 |
 | [tapable@2.3.6](https://github.com/webpack/tapable)                                                         | MIT                                 |
-| [tar@7.5.24](https://github.com/isaacs/node-tar)                                                            | BlueOak-1.0.0                       |
+| [tar@8.2.4](https://github.com/isaacs/node-tar)                                                             | BlueOak-1.0.0                       |
 | [tasuku@2.3.0](https://github.com/privatenumber/tasuku)                                                     | MIT                                 |
 | [thread-stream@4.2.1](https://github.com/mcollina/thread-stream)                                            | MIT                                 |
 | [through@2.3.8](https://github.com/dominictarr/through)                                                     | MIT                                 |
@@ -635,7 +632,6 @@ This extension is based on the [Hide My Email browser extension](https://github.
 | [xmlchars@2.2.0](https://github.com/lddubeau/xmlchars)                                                      | MIT                                 |
 | [y18n@5.0.8](https://github.com/yargs/y18n)                                                                 | ISC                                 |
 | [yallist@4.0.0](https://github.com/isaacs/yallist)                                                          | ISC                                 |
-| [yallist@5.0.0](https://github.com/isaacs/yallist)                                                          | BlueOak-1.0.0                       |
 | [yargs-parser@21.1.1](https://github.com/yargs/yargs-parser)                                                | ISC                                 |
 | [yargs@17.7.3](https://github.com/yargs/yargs)                                                              | MIT                                 |
 | [yauzl@3.4.0](https://github.com/thejoshwolfe/yauzl)                                                        | MIT                                 |
